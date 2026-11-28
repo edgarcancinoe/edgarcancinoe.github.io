@@ -76,10 +76,20 @@
           <li><strong>68%</strong> water the commanded plant</li>
           <li><strong>50%</strong> complete the whole task, including putting the mug back</li>
         </ul>
-        <p>New mug spots, 7–10&nbsp;cm from any recorded one, remain the weak point. Next steps are demos across the whole table instead of four fixed spots, and more DAgger rounds.</p>
+        <p>New mug spots, 7–10&nbsp;cm from any recorded one, remain the weak point. Other next steps are demos across the whole table instead of four fixed spots, and more DAgger rounds.</p>
       </div>
       <figure class="at-fig rv"><div class="m fit"><img src="../images/projects/smart_pouring/spot_map.png" alt="Top view of the table: grasp, water and success rate per mug start spot for the final model" loading="lazy" decoding="async" /></div></figure>
       <figure class="at-fig rv"><div class="m"><video muted loop playsinline preload="metadata" data-autoplay-visible poster="../images/projects/smart_pouring/rollouts-poster.webp" aria-label="Successful rollouts of the final policy from trained and new mug spots, and typical failures"><source src="../images/projects/smart_pouring/rollouts.mp4" type="video/mp4" /></video></div></figure>
+
+      <div class="at-sec rv"><h2>Improving the pour with online RL</h2></div>
+      <div class="at-prose rv">
+        <p>Running the policy 8 times from the same start and keeping the best run waters the plant <strong>98%</strong> of the time once the mug is carried. So the policy already knows how to pour; it just doesn’t always do it.</p>
+        <ul>
+          <li><strong>Idea:</strong> with RL Token, a small RL agent refines SmolVLA’s actions from one compressed summary of what it sees, while SmolVLA itself stays frozen.</li>
+          <li><strong>Result:</strong> at new mug spots it waters <strong>85 vs 78 of 113</strong> paired pours (+6 points) and beats DSRL, which instead learns the policy’s starting noise (91 vs 76 of 121, p&nbsp;=&nbsp;0.02). A larger evaluation is running to confirm the +6.</li>
+          <li><strong>Lesson:</strong> DSRL’s training curve looked better than its real gain. Replaying the base policy on the same training starts showed they were easy (83% vs 69% elsewhere), so I now judge RL only on paired, held-out starts.</li>
+        </ul>
+      </div>
     </article>
   </main>
 
