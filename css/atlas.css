@@ -82,7 +82,8 @@ a { color: inherit; text-decoration: none; }
 .at-lead { font-size: clamp(1.35rem, 2.2vw, 1.9rem); line-height: 1.2; letter-spacing: -0.024em; margin: 18px 0 0; font-weight: 500; text-wrap: balance; }
 .at-lead b { font-weight: 700; color: var(--accent); }
 .at-pitch { font-size: 1.05rem; line-height: 1.45; margin: 12px 0 0; max-width: 52ch; opacity: .75; }
-.at-ctas { display: flex; gap: 8px; margin-top: 22px; flex-wrap: wrap; }
+.at-ctas { display: flex; gap: 6px; margin-top: 22px; flex-wrap: wrap; }
+.at-ctas .at-btn { padding: 0 10px; gap: 7px; } /* six buttons fit one line in the two-column hero (min 569px) */
 
 /* ── Spec sheet ──
    Each value is an item: primary line (may wrap, balanced) + year column (never wraps)
