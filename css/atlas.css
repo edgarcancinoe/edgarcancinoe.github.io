@@ -500,3 +500,10 @@ a { color: inherit; text-decoration: none; }
 .at-crow .cp svg { width: 14px; height: 14px; }
 @media (hover: hover) and (pointer: fine) { .at-crow .v:hover, .at-crow .cp:hover { color: var(--accent); } }
 @media (max-width: 600px) { .at-crow { grid-template-columns: minmax(0, 1fr) auto; } .at-crow .k { grid-column: 1 / -1; } }
+/* Contact: big photo on the left, details on the right; both start at the same top line. */
+.at-cgrid { display: grid; grid-template-columns: 340px minmax(0, 1fr); gap: 40px; align-items: start; margin-top: 28px; }
+.at-cgrid .at-spec { margin-top: 0; }
+.at-cgrid .at-spec > div:first-child { padding-top: 0; }
+.at-cgrid .at-contact { margin-top: 20px; }
+.at-me { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; }
+@media (max-width: 760px) { .at-cgrid { grid-template-columns: 1fr; gap: 24px; } .at-me { max-width: 320px; } }
