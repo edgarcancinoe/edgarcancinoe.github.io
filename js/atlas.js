@@ -32,7 +32,7 @@
 
   // Copy-to-clipboard buttons.
   document.querySelectorAll('[data-copy]').forEach((btn) => {
-    const label = btn.textContent;
+    const label = btn.innerHTML; // may hold an icon
     btn.addEventListener('click', async () => {
       try {
         await navigator.clipboard.writeText(btn.dataset.copy);
@@ -40,7 +40,7 @@
       } catch {
         btn.textContent = 'Failed';
       }
-      setTimeout(() => { btn.textContent = label; }, 1500);
+      setTimeout(() => { btn.innerHTML = label; }, 1500);
     });
   });
 })();
