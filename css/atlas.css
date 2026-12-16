@@ -457,3 +457,39 @@ a { color: inherit; text-decoration: none; }
    and a card or plate without media drops the empty frame instead of showing a grey box. */
 .at-h1, .at-lead, .at-card h3, .at-txt h3, .at-plate h2, .at-tl-body h3, .at-prose, .at-card .sum { overflow-wrap: anywhere; }
 .at-fig:has(> .m:empty) { display: none; }
+
+/* ── Compact skin (2026-12): inner pages match the home page — one 1020px column, no rules or boxes,
+   underlined links instead of outlined buttons, uppercase burgundy section headings. ── */
+.at-wrap { max-width: 1020px; padding: 0 20px; }
+.at-bar { position: static; grid-template-columns: 1fr auto; max-width: 1020px; margin: 0 auto; padding: 0 20px; background: none; -webkit-backdrop-filter: none; backdrop-filter: none; border: 0; font-size: 12.5px; }
+.at-bar > a:first-child { font-weight: 600; }
+.at-bar .r { display: none; }
+.at-bar nav { justify-self: end; gap: 16px; }
+.at-bar nav a[aria-current] { color: var(--ink); text-underline-offset: 4px; }
+@media (hover: hover) and (pointer: fine) { .at-bar nav a:hover { color: var(--accent); } }
+.at-kicker, .at-num, .at-tags { display: none; }
+.at-page { padding-top: 12px; }
+.at-h1 { margin-top: 12px; font-size: 22px; font-weight: 700; letter-spacing: -0.02em; line-height: 1.15; }
+.at-page .at-intro { margin-top: 6px; font-size: 16px; font-weight: 500; color: var(--accent); }
+.at-sec { margin-top: 56px; padding-bottom: 4px; border: 0; }
+.at-sec h2 { font-size: 18px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--accent); }
+.at-sec a { font-size: 12px; }
+.at-btn, .at-btn.fill, .at-acts .at-btn, .at-article .at-acts .at-btn { height: auto; padding: 0; gap: 5px; border: 0; border-bottom: 1px solid var(--ink); border-radius: 0; background: none; color: var(--ink); font-size: 13px; font-weight: 600; }
+.at-btn.fill { color: var(--accent); border-color: var(--accent); }
+@media (hover: hover) and (pointer: fine) { .at-btn:not(.fill):hover, .at-btn.fill:hover { background: none; color: var(--accent); border-color: var(--accent); } }
+.at-acts, .at-foot .links, .at-crow .a { gap: 4px 14px; }
+.at-fig, .at-article .at-fig { padding: 0; border: 0; background: none; }
+.at-fig .m, .at-article .at-fig .m { background: var(--soft, #f5f5f5); }
+.at-plate, .at-plate.lg { grid-template-columns: 359px minmax(0, 1fr); gap: 20px; padding: 14px 0; border: 0; }
+.at-plate.lg h2, .at-txt h3 { font-size: 18px; font-weight: 700; line-height: 1.3; letter-spacing: -0.01em; text-wrap: pretty; }
+.at-venue { margin: 0 0 4px; font-size: 13px; }
+.at-txt p.d, .at-plate.lg p.d, .at-card .sum { font-size: 16px; color: var(--ink2); }
+.at-grid { gap: 28px 24px; }
+.at-card h3 { font-size: 18px; font-weight: 700; }
+.at-contact, .at-crow, .at-parts, .at-part { border: 0; }
+.at-strip span { border-radius: 0; }
+.at-foot { margin-top: 64px; border: 0; color: var(--accent); }
+.at-foot .c { color: var(--accent); }
+@media (max-width: 900px) { .at-plate, .at-plate.lg { grid-template-columns: 1fr; gap: 12px; } }
+.at-spec, .at-spec > div { border: 0; }
+.at-tag { border: 0; padding: 0; height: auto; }
