@@ -122,6 +122,11 @@
     .c1 .vid .pl { top: 100%; background: var(--accent); border: 0; backdrop-filter: none; box-shadow: 0 2px 10px rgba(0,0,0,.22); }
     .c1 .vid .pl::after { border-left-color: #fff; }
     .c1 .cta { margin-top: 36px; }
+      /* Video card: slightly rounded and lifted by a soft shadow; the play button stays flat. */
+    .c1 .vid { border-radius: 4px; background: none; box-shadow: 0 16px 32px -12px rgba(0, 0, 0, 0.45), 0 4px 10px rgba(0, 0, 0, 0.1); transition: transform 200ms var(--ease-out), box-shadow 200ms ease; }
+    .c1 .vid img { border-radius: 4px; }
+    .c1 .vid:hover { transform: translateY(-2px); box-shadow: 0 22px 40px -12px rgba(0, 0, 0, 0.5), 0 6px 14px rgba(0, 0, 0, 0.12); }
+    @media (prefers-reduced-motion: reduce) { .c1 .vid { transition: none; } .c1 .vid:hover { transform: none; } }
   </style>
   <div class="c1">
     <header class="bar"><nav><a href="index.html">Index</a><a href="research.html">Research</a><a href="projects.html">Projects</a><a href="contact.html">Contact</a></nav></header>
