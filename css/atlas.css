@@ -1,5 +1,5 @@
 /* Atlas — site design system.
-   Direction: engineering manual. Neutral paper, system type, and one burgundy accent for key text, labels and actions. */
+   Direction: engineering manual. Neutral paper, system type, and one black accent for key text, labels and actions. */
 
 :root {
   --bg: #fff;
@@ -8,8 +8,8 @@
   --ink2: #555;
   --line: rgba(0, 0, 0, .12);
   --line2: color-mix(in srgb, var(--ink) 28%, transparent); /* controls: quieter than ink, firmer than a hairline */
-  --accent: #6d1a2a;
-  --accent-press: #561421;
+  --accent: #0a0a0a;
+  --accent-press: #333;
 
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
 
