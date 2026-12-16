@@ -460,8 +460,8 @@ a { color: inherit; text-decoration: none; }
 
 /* ── Compact skin (2026-12): inner pages match the home page — one 1020px column, no rules or boxes,
    underlined links instead of outlined buttons, uppercase burgundy section headings. ── */
-.at-wrap { max-width: 1020px; padding: 0 20px; }
-.at-bar { position: static; grid-template-columns: 1fr auto; max-width: 1020px; margin: 0 auto; padding: 0 20px; background: none; -webkit-backdrop-filter: none; backdrop-filter: none; border: 0; font-size: 12.5px; }
+.at-wrap { max-width: 918px; padding: 0 20px; }
+.at-bar { position: static; grid-template-columns: 1fr auto; max-width: 918px; margin: 0 auto; padding: 0 20px; background: none; -webkit-backdrop-filter: none; backdrop-filter: none; border: 0; font-size: 12.5px; }
 .at-bar > a:first-child { font-weight: 600; }
 .at-bar .r { display: none; }
 .at-bar nav { justify-self: end; gap: 16px; }
@@ -493,3 +493,10 @@ a { color: inherit; text-decoration: none; }
 @media (max-width: 900px) { .at-plate, .at-plate.lg { grid-template-columns: 1fr; gap: 12px; } }
 .at-spec, .at-spec > div { border: 0; }
 .at-tag { border: 0; padding: 0; height: auto; }
+/* Contact rows: the value is the link; one copy icon beside it. */
+.at-crow { grid-template-columns: 150px auto auto; justify-content: start; gap: 12px; padding: 8px 0; }
+.at-crow .v { font-size: 16px; font-weight: 500; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+.at-crow .cp { display: inline-grid; place-items: center; width: 26px; height: 26px; padding: 0; border: 0; background: none; color: var(--ink2); cursor: pointer; font: inherit; font-size: 12px; }
+.at-crow .cp svg { width: 14px; height: 14px; }
+@media (hover: hover) and (pointer: fine) { .at-crow .v:hover, .at-crow .cp:hover { color: var(--accent); } }
+@media (max-width: 600px) { .at-crow { grid-template-columns: minmax(0, 1fr) auto; } .at-crow .k { grid-column: 1 / -1; } }
