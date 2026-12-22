@@ -76,18 +76,21 @@
           <li><strong>68%</strong> water the commanded plant</li>
           <li><strong>50%</strong> complete the whole task, including putting the mug back</li>
         </ul>
-        <p>New mug spots, 7–10&nbsp;cm from any recorded one, remain the weak point. Other next steps are demos across the whole table instead of four fixed spots, and more DAgger rounds.</p>
+        <p>New mug spots, 7–10&nbsp;cm from any recorded one, remain the weak point. The next step is recording demos, and collecting DAgger corrections, across the whole table instead of four fixed spots.</p>
       </div>
       <figure class="at-fig rv"><div class="m fit"><img src="../images/projects/smart_pouring/spot_map.png" alt="Top view of the table: grasp, water and success rate per mug start spot for the final model" loading="lazy" decoding="async" /></div></figure>
       <figure class="at-fig rv"><div class="m"><video muted loop playsinline preload="metadata" data-autoplay-visible poster="../images/projects/smart_pouring/rollouts-poster.webp" aria-label="Successful rollouts of the final policy from trained and new mug spots, and typical failures"><source src="../images/projects/smart_pouring/rollouts.mp4" type="video/mp4" /></video></div></figure>
 
       <div class="at-sec rv"><h2>Improving the pour with online RL</h2></div>
       <div class="at-prose rv">
-        <p>Running the policy 8 times from the same start and keeping the best run waters the plant <strong>98%</strong> of the time once the mug is carried. So the policy already knows how to pour; it just doesn’t always do it.</p>
+        <p>At new spots, the robot still misses the plant about 4 times in 10 once it holds the mug.</p>
+        <p>I discovered that carrying the mug far to the left, or to the right, makes the pour more prone to error. So I studied those cases: I froze SmolVLA and trained a small RL agent on top (<a href="https://arxiv.org/abs/2604.23073" target="_blank" rel="noopener">RL Token</a>, from Physical Intelligence), mostly on them.</p>
+      </div>
+      <figure class="at-fig rv"><div class="m fit"><img src="../images/projects/smart_pouring/rl_token.png" alt="Top view of the table with the mug starts grouped by where the pot is, and the share of plants watered with and without RL Token for each group" loading="lazy" decoding="async" /></div></figure>
+      <div class="at-prose rv">
         <ul>
-          <li><strong>Idea:</strong> with RL Token, a small RL agent refines SmolVLA’s actions from one compressed summary of what it sees, while SmolVLA itself stays frozen.</li>
-          <li><strong>Result:</strong> at new mug spots it waters <strong>85 vs 78 of 113</strong> paired pours (+6 points) and beats DSRL, which instead learns the policy’s starting noise (91 vs 76 of 121, p&nbsp;=&nbsp;0.02). A larger evaluation is running to confirm the +6.</li>
-          <li><strong>Lesson:</strong> DSRL’s training curve looked better than its real gain. Replaying the base policy on the same training starts showed they were easy (83% vs 69% elsewhere), so I now judge RL only on paired, held-out starts.</li>
+          <li><strong>Pour only improvement on never trained mug positions:</strong> 67% → <strong>73%</strong> (p&nbsp;=&nbsp;0.02).</li>
+          <li><strong>The bigger limit is the data:</strong> the demos start from only 4 mug spots, and watering drops from 79% there to 56% at new ones.</li>
         </ul>
       </div>
     </article>
